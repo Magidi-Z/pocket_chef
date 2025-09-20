@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pocket Chef - Shopping List Generator</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-utensils"></i> Pocket Chef - Shopping List Generator</h1>
+            <p>Select recipes and automatically generate your grocery shopping list</p>
+        </header>
+
+        <!-- Simple Generation Section -->
+        <div class="preferences-section">
+            <h2><i class="fas fa-magic"></i> Generate Shopping List</h2>
+            <p>Select one or more recipes below, then click the button to generate your shopping list.</p>
+            <button id="generateListBtn" class="btn btn-primary" style="margin-top: 15px;">
+                <i class="fas fa-shopping-cart"></i> Generate Shopping List
+            </button>
+        </div>
+
+        <!-- Allergy Selection Section -->
+        <div class="allergy-section">
+            <h2><i class="fas fa-exclamation-triangle"></i> Allergy Selection</h2>
+            <p>Select any allergens you need to avoid. Items containing these allergens will be marked with warnings.</p>
+            <div class="allergy-grid">
+                <label class="allergy-option">
+                    <input type="checkbox" value="dairy" class="allergy-checkbox">
+                    <span class="allergy-label">Dairy (Milk, Cheese, Butter)</span>
+                </label>
+                <label class="allergy-option">
+                    <input type="checkbox" value="eggs" class="allergy-checkbox">
+                    <span class="allergy-label">Eggs</span>
+                </label>
+                <label class="allergy-option">
+                    <input type="checkbox" value="gluten" class="allergy-checkbox">
+                    <span class="allergy-label">Gluten (Wheat, Flour)</span>
+                </label>
+                <label class="allergy-option">
+                    <input type="checkbox" value="soy" class="allergy-checkbox">
+                    <span class="allergy-label">Soy (Soy Sauce, Soy Products)</span>
+                </label>
+                <label class="allergy-option">
+                    <input type="checkbox" value="sesame" class="allergy-checkbox">
+                    <span class="allergy-label">Sesame (Sesame Oil)</span>
+                </label>
+                <label class="allergy-option">
+                    <input type="checkbox" value="mustard" class="allergy-checkbox">
+                    <span class="allergy-label">Mustard</span>
+                </label>
+                <label class="allergy-option">
+                    <input type="checkbox" value="shellfish" class="allergy-checkbox">
+                    <span class="allergy-label">Shellfish (Prawns, Shrimp)</span>
+                </label>
+                <label class="allergy-option">
+                    <input type="checkbox" value="coconut" class="allergy-checkbox">
+                    <span class="allergy-label">Coconut (Coconut Milk, Coconut Products)</span>
+                </label>
+            </div>
+        </div>
+
+        <!-- Recipe Selection Section -->
+        <div class="recipe-section">
+            <h2><i class="fas fa-book"></i> Recipe Selection</h2>
+            <div id="recipeGrid" class="recipe-grid">
+                <!-- Recipes will be loaded dynamically from database -->
+                <div class="loading">Loading recipes...</div>
+            </div>
+        </div>
+
+        <!-- Manual Add Item Section -->
+        <div class="add-item-section">
+            <h2><i class="fas fa-plus-circle"></i> Add Items Manually</h2>
+            <form id="addItemForm" class="add-form">
+                <div class="input-group">
+                    <input type="text" id="itemName" placeholder="Enter item name" required>
+                    <input type="number" id="itemQuantity" placeholder="Qty" min="1" value="1">
+                    <select id="itemCategory">
+                        <option value="general">General</option>
+                        <option value="fruits">Fruits</option>
+                        <option value="vegetables">Vegetables</option>
+                        <option value="dairy">Dairy</option>
+                        <option value="meat">Meat</option>
+                        <option value="bakery">Bakery</option>
+                        <option value="beverages">Beverages</option>
+                        <option value="snacks">Snacks</option>
+                        <option value="household">Household</option>
+                        <option value="other">Other</option>
+                    </select>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-plus"></i> Add Item
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <div class="controls">
+            <div class="filter-controls">
+                <select id="categoryFilter">
+                    <option value="">All Categories</option>
+                    <option value="general">General</option>
+                    <option value="fruits">Fruits</option>
+                    <option value="vegetables">Vegetables</option>
+                    <option value="dairy">Dairy</option>
+                    <option value="meat">Meat</option>
+                    <option value="bakery">Bakery</option>
+                    <option value="beverages">Beverages</option>
+                    <option value="snacks">Snacks</option>
+                    <option value="household">Household</option>
+                    <option value="other">Other</option>
+                </select>
+                <select id="statusFilter">
+                    <option value="">All Items</option>
+                    <option value="pending">Pending</option>
+                    <option value="completed">Completed</option>
+                </select>
+            </div>
+            <button id="exportBtn" class="btn btn-success">
+                <i class="fas fa-download"></i> Export List
+            </button>
+            <button id="clearAllBtn" class="btn btn-danger">
+                <i class="fas fa-trash"></i> Clear All
+            </button>
+        </div>
+
+        <div class="stats">
+            <div class="stat-item">
+                <span class="stat-number" id="totalItems">0</span>
+                <span class="stat-label">Total Items</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number" id="completedItems">0</span>
+                <span class="stat-label">Completed</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number" id="pendingItems">0</span>
+                <span class="stat-label">Pending</span>
+            </div>
+        </div>
+
+
+        <div class="shopping-list">
+            <h2><i class="fas fa-shopping-cart"></i> Your Shopping List</h2>
+            <ul id="itemsList" class="items-list">
+                <!-- Items will be dynamically added here -->
+            </ul>
+            <div id="emptyState" class="empty-state">
+                <i class="fas fa-shopping-basket"></i>
+                <h3>Your shopping list is empty</h3>
+                <p>Select recipes and generate your shopping list!</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="notification" class="notification"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>

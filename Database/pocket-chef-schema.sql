@@ -1,55 +1,55 @@
--- Updated to match the UML class diagram
--- 1. USER TABLE (Maps to UML User class)
+-- SQL that outlines/used for the schema matching the SRS and group design 
+-- Users table as per simplified UML stores user details such as authentication details and personal
 CREATE TABLE Users (
     user_id SERIAL PRIMARY KEY,
-    username VARCHAR(50) UNIQUE NOT NULL,           -- UML: username: String
-    email VARCHAR(100) UNIQUE NOT NULL,             -- UML: email: String
-    password_hash TEXT NOT NULL,                    -- UML: Authentication.encryptPassword()
-    address TEXT,                                   -- UML: address: String
-    phone_number VARCHAR(20),                       -- UML: phoneNumber: String
-    allergies TEXT[] DEFAULT '{}',                  -- UML: allergies: List<String>
-    dietary_preferences TEXT[] DEFAULT '{}',        -- UML: dietaryPreferences: List<String>
-    available_ingredients TEXT[] DEFAULT '{}',      -- UML: availableIngredients: List<Ingredient> (simplified)
-    created_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP, -- UML: createdDate: Date
-    is_active BOOLEAN DEFAULT TRUE                  -- UML: isActive: bool
+    username TEXT UNIQUE NOT NULL,          
+    email TEXT UNIQUE NOT NULL,             
+    password_hash TEXT NOT NULL,                   
+    address TEXT,                                   
+    phone_number TEXT,                       
+    allergies TEXT[] DEFAULT '{}',                  
+    dietary_preferences TEXT[] DEFAULT '{}',       
+    available_ingredients TEXT[] DEFAULT '{}',      
+    created_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP, 
+    is_active BOOLEAN DEFAULT TRUE                  
 );
 
--- 2. INGREDIENT TABLE (Maps to UML Ingredient class)
+-- Ingredients table as per UML diagrams stores the ingredients for recipes
 CREATE TABLE Ingredients (
     ingredient_id SERIAL PRIMARY KEY,
-    name VARCHAR(100) UNIQUE NOT NULL,              -- UML: name: String
-    category VARCHAR(50),                           -- UML: category: String
-    estimated_price DECIMAL(10,2) DEFAULT 0.00,     -- UML: estimatedPrice: double
-    allergen BOOLEAN DEFAULT FALSE                  -- UML: allergen flag (simplified)
+    name VARCHAR(100) UNIQUE NOT NULL,             
+    category VARCHAR(50),                           
+    estimated_price DECIMAL(10,2) DEFAULT 0.00,     
+    allergen BOOLEAN DEFAULT FALSE                 
 );
 
--- 3. RECIPE TABLE (Maps to UML Recipe class)
+-- Recipe table stores prepopulated recipes 
 CREATE TABLE Recipes (
     recipe_id SERIAL PRIMARY KEY,
-    title VARCHAR(100) NOT NULL,                    -- UML: title: String
-    description TEXT,                               -- UML: description: String
-    prep_time INT,                                  -- UML: prepTime: int
-    cook_time INT,                                  -- UML: cookTime: int
-    servings INT DEFAULT 1,                         -- UML: servings: int
-    difficulty VARCHAR(20) DEFAULT 'medium',        -- UML: difficulty: String
-    allergens TEXT[] DEFAULT '{}',                  -- UML: allergens: List<String>
-    instructions TEXT[] DEFAULT '{}',               -- UML: instructions: List<String>
+    title VARCHAR(100) NOT NULL,                    
+    description TEXT,                               
+    prep_time INT,                                  
+    cook_time INT,                                  
+    servings INT DEFAULT 1,                         
+    difficulty VARCHAR(20) DEFAULT 'medium',        
+    allergens TEXT[] DEFAULT '{}',                  
+    instructions TEXT[] DEFAULT '{}',               
 );
 
--- 4. RECIPE_INGREDIENTS JUNCTION (Maps to Recipe.ingredients: List<Ingredient>)
+-- RecipeIngredients table is the connection between the recipes and ingriedents table
 CREATE TABLE RecipeIngredients (
     recipe_id INT REFERENCES Recipes(recipe_id) ON DELETE CASCADE,
     ingredient_id INT REFERENCES Ingredients(ingredient_id) ON DELETE CASCADE,
-    quantity VARCHAR(50),                           -- UML: quantity: double + unit: String (combined)
+    quantity VARCHAR(50),                           
     PRIMARY KEY (recipe_id, ingredient_id)
 );
 
--- 5. SHOPPING_LIST TABLE (Maps to UML ShoppingList class)
+-- Shopping list table stores users generated shopping lists
 CREATE TABLE ShoppingLists (
     list_id SERIAL PRIMARY KEY,
-    user_id INT REFERENCES Users(user_id) ON DELETE CASCADE,  -- UML: userID: String
-    total_estimated_cost DECIMAL(10,2) DEFAULT 0.00,          -- UML: totalEstimatedCost: double
-    budget_limit DECIMAL(10,2),                               -- UML: budgetLimit: double
-    created_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP,         -- UML: createdDate: Date
-    items TEXT[] DEFAULT '{}'                                 -- UML: items: List<ShoppingItem> (simplified as array)
+    user_id INT REFERENCES Users(user_id) ON DELETE CASCADE,  
+    total_estimated_cost DECIMAL(10,2) DEFAULT 0.00,          
+    budget_limit DECIMAL(10,2),                               
+    created_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP,         
+    items TEXT[] DEFAULT '{}'                                 
 );

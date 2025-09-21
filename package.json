@@ -4,12 +4,14 @@
   "private": "true",
   "main": "server.js",
   "scripts": {
+    "ripply_start": "nodemon server.js",
     "test": "mocha --exit tests/*",
     "start": "node server.js"
   },
   "license": "MIT",
   "devDependencies": {
     "mocha": "^10.2.0",
+    "nodemon": "^3.1.10",
     "supertest": "^6.3.4"
   },
   "dependencies": {

@@ -3,6 +3,7 @@ class ShoppingListApp {
     constructor() {
         this.items = [];
         this.recipes = [];
+        this.filteredRecipes = [];
         this.ingredients = [];
         this.currentFilter = '';
         this.currentStatusFilter = '';
@@ -10,6 +11,7 @@ class ShoppingListApp {
         this.selectedAllergies = [];
         this.userPreferences = {};
         this.allergenAlternatives = [];
+        this.budgetFilter = null;
         this.init();
     }
 
@@ -48,6 +50,18 @@ class ShoppingListApp {
             checkbox.addEventListener('change', (e) => {
                 this.updateSelectedAllergies();
             });
+        });
+
+        // Budget filter
+        document.getElementById('filterBudgetBtn').addEventListener('click', () => {
+            this.filterRecipesByBudget();
+        });
+
+        // Budget input enter key
+        document.getElementById('budgetInput').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                this.filterRecipesByBudget();
+            }
         });
 
         // Filter controls
@@ -114,6 +128,7 @@ class ShoppingListApp {
             if (!response.ok) throw new Error('Failed to load recipes');
             
             this.recipes = await response.json();
+            this.filteredRecipes = [...this.recipes]; // Initialize filtered recipes with all recipes
             this.renderRecipes();
         } catch (error) {
             this.showNotification('Error loading recipes: ' + error.message, 'error');
@@ -251,16 +266,21 @@ class ShoppingListApp {
     renderRecipes() {
         const recipeGrid = document.getElementById('recipeGrid');
         
-        if (this.recipes.length === 0) {
-            recipeGrid.innerHTML = '<div class="loading">No recipes available</div>';
+        if (this.filteredRecipes.length === 0) {
+            if (this.budgetFilter !== null) {
+                recipeGrid.innerHTML = '<div class="no-results">No recipes found within your budget. Try increasing your budget or clearing the filter.</div>';
+            } else {
+                recipeGrid.innerHTML = '<div class="loading">No recipes available</div>';
+            }
             return;
         }
 
-        recipeGrid.innerHTML = this.recipes.map(recipe => `
+        recipeGrid.innerHTML = this.filteredRecipes.map(recipe => `
             <div class="recipe-card" data-recipe-id="${recipe.recipe_id}">
                 <i class="fas fa-utensils"></i>
                 <h3>${this.escapeHtml(recipe.title)}</h3>
                 <p>${this.escapeHtml(recipe.description || 'Delicious recipe')}</p>
+                <div class="recipe-cost">R${recipe.estimated_cost ? recipe.estimated_cost.toFixed(2) : '0.00'}</div>
                 <button class="btn btn-secondary" onclick="app.selectRecipe(${recipe.recipe_id})">Select</button>
             </div>
         `).join('');
@@ -436,6 +456,49 @@ class ShoppingListApp {
         setTimeout(() => {
             notification.classList.remove('show');
         }, 3000);
+    }
+
+    // Budget Filtering Methods
+    filterRecipesByBudget() {
+        const budgetInput = document.getElementById('budgetInput');
+        const budgetStatus = document.getElementById('budgetStatus');
+        const budget = parseFloat(budgetInput.value);
+
+        if (!budget || budget <= 0) {
+            this.clearBudgetFilter();
+            return;
+        }
+
+        this.budgetFilter = budget;
+        
+        // Filter recipes within budget
+        this.filteredRecipes = this.recipes.filter(recipe => 
+            recipe.estimated_cost <= budget
+        );
+
+        // Update status message
+        if (this.filteredRecipes.length === 0) {
+            budgetStatus.textContent = `No recipes found within R${budget.toFixed(2)} budget.`;
+            budgetStatus.className = 'budget-status error';
+        } else if (this.filteredRecipes.length === this.recipes.length) {
+            budgetStatus.textContent = `All ${this.recipes.length} recipes fit within your R${budget.toFixed(2)} budget!`;
+            budgetStatus.className = 'budget-status success';
+        } else {
+            budgetStatus.textContent = `${this.filteredRecipes.length} of ${this.recipes.length} recipes fit within your R${budget.toFixed(2)} budget.`;
+            budgetStatus.className = 'budget-status warning';
+        }
+
+        // Re-render recipes
+        this.renderRecipes();
+    }
+
+    clearBudgetFilter() {
+        this.budgetFilter = null;
+        this.filteredRecipes = [...this.recipes];
+        document.getElementById('budgetInput').value = '';
+        document.getElementById('budgetStatus').textContent = '';
+        document.getElementById('budgetStatus').className = 'budget-status';
+        this.renderRecipes();
     }
 
     escapeHtml(text) {

@@ -117,6 +117,7 @@ header p {
     text-align: center;
     transition: all 0.3s ease;
     border: 2px solid transparent;
+    position: relative;
 }
 
 .recipe-card:hover {
@@ -128,6 +129,28 @@ header p {
 .recipe-card.selected {
     border-color: #51cf66;
     background: #e8f5e8;
+}
+
+.recipe-cost {
+    background: #6c5ce7;
+    color: white;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 0.9em;
+    font-weight: 600;
+    margin: 10px 0;
+    display: inline-block;
+}
+
+.no-results {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 40px 20px;
+    color: #666;
+    font-style: italic;
+    background: #f8f9fa;
+    border-radius: 8px;
+    border: 2px dashed #dee2e6;
 }
 
 .recipe-card i {
@@ -641,6 +664,95 @@ header p {
     padding: 24px;
     margin-bottom: 24px;
     box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+/* Budget Filter Styling */
+.budget-section {
+    background: white;
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 24px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.budget-section h2 {
+    color: #6c5ce7;
+    margin-bottom: 12px;
+    font-size: 1.4em;
+}
+
+.budget-section p {
+    color: #666;
+    margin-bottom: 20px;
+    font-size: 0.95em;
+}
+
+.budget-input-container {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.budget-input-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #f8f9fa;
+    padding: 12px;
+    border-radius: 8px;
+    border: 2px solid #e9ecef;
+    transition: border-color 0.2s ease;
+}
+
+.budget-input-group:focus-within {
+    border-color: #6c5ce7;
+}
+
+.currency-symbol {
+    font-weight: 600;
+    color: #6c5ce7;
+    font-size: 1.1em;
+}
+
+#budgetInput {
+    flex: 1;
+    border: none;
+    background: transparent;
+    font-size: 1.1em;
+    color: #333;
+    outline: none;
+}
+
+#budgetInput::placeholder {
+    color: #999;
+}
+
+.budget-status {
+    padding: 10px 15px;
+    border-radius: 6px;
+    font-size: 0.9em;
+    font-weight: 500;
+    text-align: center;
+    min-height: 20px;
+    transition: all 0.3s ease;
+}
+
+.budget-status.success {
+    background: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+}
+
+.budget-status.warning {
+    background: #fff3cd;
+    color: #856404;
+    border: 1px solid #ffeaa7;
+}
+
+.budget-status.error {
+    background: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
 }
 
 .allergy-section h2 {

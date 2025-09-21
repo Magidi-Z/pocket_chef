@@ -63,6 +63,22 @@
             </div>
         </div>
 
+        <!-- Budget Filter Section -->
+        <div class="budget-section">
+            <h2><i class="fas fa-wallet"></i> Budget Filter</h2>
+            <p>Enter your budget to see which recipes fit within your spending limit.</p>
+            <div class="budget-input-container">
+                <div class="budget-input-group">
+                    <span class="currency-symbol">R</span>
+                    <input type="number" id="budgetInput" placeholder="Enter your budget" min="0" step="1">
+                    <button id="filterBudgetBtn" class="btn btn-secondary">
+                        <i class="fas fa-filter"></i> Filter Recipes
+                    </button>
+                </div>
+                <div id="budgetStatus" class="budget-status"></div>
+            </div>
+        </div>
+
         <!-- Recipe Selection Section -->
         <div class="recipe-section">
             <h2><i class="fas fa-book"></i> Recipe Selection</h2>

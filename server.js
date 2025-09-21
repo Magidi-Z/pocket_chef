@@ -1,6 +1,7 @@
 const express = require("express");
 const app = express();
 const path = require("path");
+const fs = require("fs")
 const { Pool } = require("pg");
 
 const port = process.env.PORT || 3000;
@@ -16,12 +17,48 @@ const pool = new Pool({
 });
 
 app.use(express.static("Front-end/views"))
+const recipeFilePath = path.join(__dirname, "Database", "recipes.txt");
 
 //app.set("view engine", "ejs")
 
 app.get('/', (req, res) =>{
+    res.sendFile(path.join(__dirname, "Front-end/views" ,"main.html"))
+})
+
+app.get('/login', (req, res) =>{
+    res.sendFile(path.join(__dirname, "Front-end/views" ,"login.html"))
+})
+
+app.get('/sign_up', (req, res) =>{
     res.sendFile(path.join(__dirname, "Front-end/views" ,"sign-up.html"))
 })
+
+app.get("/recipe-names", (req, res) => {
+  fs.readFile(recipeFilePath, "utf8", (err, data) => {
+    if (err) {
+      console.error(err);
+      return res.status(500).send("Error reading file");
+    }
+
+    const lines = data.split("\n");
+    const recipeNames = [];
+
+    
+
+    for (let line of lines) {
+      if (!line.trim()) continue;            // skip empty lines
+      const parts = line.split("|");
+      if (parts.length >= 8) {              // only lines with >=8 fields are recipe titles
+        recipeNames.push(parts[0]);         // first field = recipe name
+      }
+      if (recipeNames.length === 8) break;  // stop after 8 recipes
+    }
+    //console.log(recipeNames)
+
+    res.json({ names: recipeNames });
+  });
+});
+
 
 app.post("/submit-details", async (req, res) => {
   const { name, username, email, password, choice } = req.body;

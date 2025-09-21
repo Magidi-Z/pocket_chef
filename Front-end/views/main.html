@@ -7,7 +7,7 @@
     <script defer src="bootstrap-5.3.3/js/bootstrap.js"></script>
     <title>Test Page</title>
 
-
+<!-- Navbar taken made using Bootstrap. The items do not lead anywhere for now, views still need to be implemented -->
 <head>
 <nav class="navbar navbar-dark navbar-expand-lg bg-dark n">
   <div class="container-fluid">
@@ -63,7 +63,8 @@
   
 </div>
 
-
+<!-- Section makes use of cards, images still need to be organized from a TBD DB-->
+<!-- The dynamic content is at id=... said content is being passed from server.js -->
 <p2 class = "Trending_Area" >Your Recommended Meals:</p2>
 <div class="container my-4">
 
@@ -181,7 +182,7 @@
     
   </div>
 </div>
-
+<!-- Script to organize the 8 recipes-->
 <script>
   fetch("/recipe-names")
     .then(res => res.json())

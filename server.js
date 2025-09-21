@@ -9,12 +9,14 @@ const port = process.env.PORT || 3000;
 app.use(express.urlencoded({ extended: true }))  // handles form submissions
 //app.use(express.json())                          // handles JSON payloads
 const pool = new Pool({
-  user: "postgres",       // TODO change according to our DB
+  user: "postgres",       // TODO change according to our DB, this is only for quick testing purposes Passwords to be salted
   host: "localhost",
   database: "myapp",
   password: "password",
   port: 5432,
 });
+
+//Views are made assessable in this section
 
 app.use(express.static("Front-end/views"))
 const recipeFilePath = path.join(__dirname, "Database", "recipes.txt");
@@ -45,7 +47,7 @@ app.get("/recipe-names", (req, res) => {
 
     
 
-    for (let line of lines) {
+    for (let line of lines) {   //Logic to handle the recipe items from recipes.txt
       if (!line.trim()) continue;            // skip empty lines
       const parts = line.split("|");
       if (parts.length >= 8) {              // only lines with >=8 fields are recipe titles
@@ -60,7 +62,7 @@ app.get("/recipe-names", (req, res) => {
 });
 
 
-app.post("/submit-details", async (req, res) => {
+app.post("/submit-details", async (req, res) => {  //Under no circumstances must a post be sent to submit-details not coming from, registration page. Defensive programming will need to be added potentially
   const { name, username, email, password, choice } = req.body;
 
   try {
@@ -76,10 +78,10 @@ app.post("/submit-details", async (req, res) => {
 });
 
 app.listen(port, () => {
-  console.log(" Server is running. Listening on " + port);
+  console.log(" Server is running. Listening on " + port); 
 });
 
-module.exports = app;
+module.exports = app; //Enables the unit test to work
 
 
 

@@ -1,3 +1,5 @@
+# Pocket Chef Artifacts
+
 # Pocket Chef Backend API
 
 A Node.js Express backend API for the Pocket Chef recipe application, providing recipe filtering, sorting, and search functionality with Supabase PostgreSQL integration.
@@ -12,7 +14,7 @@ Before running this application, make sure you have the following installed:
 
 ## Installation
 
-1. Clone the repository and navigate to the backend folder (please note all commands and testing must be done in the correct folder):
+1. Clone the repository and navigate to the backend folder:
 ```bash
 git clone <your-repository-url>
 cd pocket-chef-backend
@@ -90,7 +92,6 @@ npm run test:verbose
 
 ### Base URL
 All endpoints are relative to `http://localhost:3000`
-(replaces GET )
 
 ### Health Check
 ```
@@ -116,80 +117,10 @@ Returns all recipes with optional filtering, sorting, and search parameters.
 | `excludeAllergens` | string | Exclude recipes with these allergens (comma-separated) | `?excludeAllergens=dairy,gluten` |
 | `includeAllergens` | string | Include only recipes with these allergens (comma-separated) | `?includeAllergens=nuts` |
 | `search` | string | Search in title or description | `?search=pasta` |
-| `sortBy` | string | Sort field (prepTime, cookTime, servings, name, difficulty, relevance) | `?sortBy=prepTime` |
+| `sortBy` | string | Sort field (prepTime, cookTime, servings, name, difficulty) | `?sortBy=prepTime` |
 | `sortOrder` | string | Sort direction (asc, desc) | `?sortOrder=desc` |
 
-#### Sorting by Relevance
-
-The relevance ranking algorithm calculates a score for each recipe based on how well it matches the provided filters. Recipes are then sorted from highest to lowest score.
-
-**How it works:**
-- Recipes that match all filters receive the highest scores
-- Recipes that partially match filters receive moderate scores
-- Recipes that don't match filters receive lower scores
-- When no filters are provided, all recipes receive similar scores
-
-The relevance scoring system works as follows:
-
-1. Base Score: Each recipe starts with a score of 0.
-
-2. Preparation Time Matching:
-
-   - Recipes within the time limit get +20 points
-
-   - Extra points for being well under the limit (+0.5 per minute under, up to +10)
-
-   - Penalty for exceeding the limit (-2 per minute over, up to -30)
-
-3. Cook Time Matching: Similar scoring to preparation time.
-
-4. Servings Matching: Up to +15 points for matching serving size, decreasing with difference.
-
-5. Difficulty Matching: +25 points for exact match, -5 for mismatch.
-
-6. Allergen Handling:
-
-   -30 points per excluded allergen
-
-   +15 points per included allergen
-
-7. Search Term Matching:
-
-   +30 points for title match
-
-   +15 points for description match
-
-8. Default Behavior: When no filters are provided, prefers quicker recipes with fewer allergens.
-
-The recipes are then sorted by this relevance score in descending order (highest score first).
-
-**Example Requests for Relevance Sorting:**
-
-1. **Filter by preparation time with relevance sorting:**
-   ```
-   http://localhost:3000/api/recipes?maxPrepTime=20&sortBy=relevance&sortOrder=desc
-   ```
-   *Returns recipes with preparation time ≤ 20 minutes, sorted by relevance*
-
-2. **Exclude allergens with relevance sorting:**
-   ```
-   http://localhost:300/recipes?excludeAllergens=sesame&sortBy=relevance&sortOrder=desc
-   ```
-   *Returns recipes that don't contain sesame, sorted by relevance*
-
-3. **Combined filters with relevance sorting:**
-   ```
-   http://localhost:3000/api/recipes?maxPrepTime=15&excludeAllergens=sesame&sortBy=relevance&sortOrder=desc
-   ```
-   *Returns recipes with prep time ≤ 15 minutes that don't contain sesame, sorted by relevance*
-
-4. **Search with relevance sorting:**
-   ```
-   http://localhost:3000/api/recipes?search=udon&sortBy=relevance&sortOrder=desc
-   ```
-   *Returns recipes containing "udon" in title or description, sorted by relevance*
-
-#### Additional Example Requests
+#### Example Requests
 
 1. Get all recipes:
 ```
@@ -263,10 +194,6 @@ pocket-chef-backend/
 4. **Port already in use**
    - Change the port in `app.js` if port 3000 is already in use
 
-5. **Relevance sorting not working as expected**
-   - Ensure you're providing filter parameters - relevance needs criteria to rank against
-   - Check that your Supabase database contains the expected fields
-
 ### Getting Help
 
 If you encounter issues not covered here, please:
@@ -283,3 +210,7 @@ If you encounter issues not covered here, please:
 5. Commit your changes: `git commit -m 'Add feature'`
 6. Push to the branch: `git push origin feature-name`
 7. Submit a pull request
+
+## License
+
+This project is licensed under the MIT License.

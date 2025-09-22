@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical"
+    android:layout_width="match_parent"
+    android:layout_height="175dp">
+
+    <ImageView
+        android:id="@+id/header_image"
+        android:layout_width="286dp"
+        android:layout_height="match_parent"
+        android:paddingStart="40dp"
+        android:paddingTop="40dp"
+        android:src="@drawable/user_img">
+
+    </ImageView>
+
+    <TextView
+        android:id="@+id/header_text"
+        android:layout_width="match_parent"
+        android:layout_height="95dp"
+        android:layout_centerInParent="true"
+        android:paddingStart="40dp"
+        android:paddingTop="40dp"
+        android:text="RealRipply">
+
+
+    </TextView>
+
+
+</LinearLayout>

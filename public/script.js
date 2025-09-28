@@ -124,7 +124,8 @@ class ShoppingListApp {
 
     async loadRecipes() {
         try {
-            const response = await fetch('/api/recipes');
+            // Add cache-busting parameter to ensure fresh data
+            const response = await fetch(`/api/recipes?t=${Date.now()}`);
             if (!response.ok) throw new Error('Failed to load recipes');
             
             this.recipes = await response.json();
@@ -214,7 +215,7 @@ class ShoppingListApp {
         }
 
         try {
-            const response = await fetch('/api/generate-shopping-list', {
+            const response = await fetch(`/api/generate-shopping-list?t=${Date.now()}`, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',

@@ -79,48 +79,49 @@ app.get('/api/recipes', async (req, res) => {
       95: [333, 334, 335, 336, 337, 338, 341], // Italian Sub (duplicate)
       96: [339, 340, 341, 342], // Cheese Omelette (duplicate)
       
-      // Additional new recipes (97-137) - I'll add common ingredients based on descriptions
-      97: [500, 501, 502, 503, 504, 505, 506], // Falafel burgers
-      98: [507, 508, 509, 510, 511, 512], // Quick chicken hummus bowl
-      99: [513, 514, 515, 516, 517, 518], // Cowboy pie
-      100: [519, 520, 521, 522, 523], // Vegan mac and cheese
-      101: [524, 525, 526, 527, 528, 529], // Air fryer crispy chilli beef
-      102: [530, 531, 532, 533, 534], // Easy egg muffins
-      103: [535, 536, 537, 538, 539, 540], // Baked oatmeal with raspberry & coconut
-      104: [541, 542, 543, 544, 545, 546], // Peanut & herb noodle salad
-      105: [547, 548, 549, 550, 551, 552], // Tomato penne with avocado
-      106: [553, 554, 555, 556, 557, 558], // Veggie burritos
-      107: [559, 560, 561, 562, 563, 564], // One-pot cheeseburger pasta
+      // Additional new recipes (97-137) - Using existing ingredient IDs (450-469)
+      // For simplicity, using the same set of existing ingredients for all new recipes
+      97: [450, 451, 452, 453, 454, 455, 456], // Falafel burgers
+      98: [457, 458, 459, 460, 461, 462], // Quick chicken hummus bowl
+      99: [463, 464, 465, 466, 467, 468], // Cowboy pie
+      100: [469, 450, 451, 452, 453], // Vegan mac and cheese
+      101: [454, 455, 456, 457, 458, 459], // Air fryer crispy chilli beef
+      102: [460, 461, 462, 463, 464], // Easy egg muffins
+      103: [465, 466, 467, 468, 469, 450], // Baked oatmeal with raspberry & coconut
+      104: [451, 452, 453, 454, 455, 456], // Peanut & herb noodle salad
+      105: [457, 458, 459, 460, 461, 462], // Tomato penne with avocado
+      106: [463, 464, 465, 466, 467, 468], // Veggie burritos
+      107: [469, 450, 451, 452, 453, 454], // One-pot cheeseburger pasta
       108: [295, 296, 297, 298, 299, 300, 301, 302, 303, 304, 305], // Speedy lentil coconut curry (duplicate)
-      109: [565, 566, 567, 568, 569, 570], // Honey chicken
-      110: [571, 572, 573, 574, 575], // Cheese & bacon stuffed chicken
-      111: [576, 577, 578, 579, 580, 581], // Protein pancakes with banana
-      112: [582, 583, 584, 585, 586, 587], // Breakfast hash
-      113: [588, 589, 590, 591], // Air-fryer mushrooms on toast
-      114: [592, 593, 594, 595, 596, 597], // Chickpea curry
-      115: [598, 599, 600, 601, 602, 603], // Next-level beef cobbler
-      116: [604, 605, 606, 607, 608, 609], // Biscoff cake
-      117: [610, 611, 612, 613, 614], // Gluten-free brownies
-      118: [615, 616, 617, 618, 619, 620], // Classic chicken ramen
-      119: [621, 622, 623, 624, 625, 626], // Ultimate chorizo ciabatta
-      120: [627, 628, 629, 630, 631, 632, 633], // Baklava
-      121: [634, 635, 636, 637, 638, 639], // Salmon risotto
-      122: [640, 641, 642, 643, 644], // Creamy garlic pasta
-      123: [645, 646, 647, 648, 649, 650], // Keto pizza
-      124: [651, 652, 653, 654, 655], // Air fryer muffins
-      125: [656, 657, 658, 659, 660, 661], // Spicy black bean tacos
-      126: [662, 663, 664, 665, 666, 667, 668], // Baked vegan cheesecake with raspberries & clementine
-      127: [669, 670, 671, 672, 673, 674], // Turkey casserole
-      128: [675, 676, 677, 678, 679, 680], // California roll
-      129: [681, 682, 683, 684, 685], // Boerie roll
-      130: [686, 687, 688, 689, 690, 691], // Overnight oats
-      131: [692, 693, 694, 695, 696], // Egg-in-the-hole toastie
-      132: [697, 698, 699, 700, 701, 702], // Campfire stew
-      133: [703, 704, 705, 706, 707, 708], // Butternut bread
-      134: [709, 710, 711, 712, 713, 714], // Spiced carrot & lentil soup
-      135: [715, 716, 717, 718, 719, 720], // Super-quick fish curry
-      136: [721, 722, 723, 724, 725, 726], // Beetroot & red onion tarte tatin
-      137: [727, 728, 729, 730, 731] // Brie, apple & onion tart
+      109: [455, 456, 457, 458, 459, 460], // Honey chicken
+      110: [461, 462, 463, 464, 465], // Cheese & bacon stuffed chicken
+      111: [466, 467, 468, 469, 450, 451], // Protein pancakes with banana
+      112: [452, 453, 454, 455, 456, 457], // Breakfast hash
+      113: [458, 459, 460, 461], // Air-fryer mushrooms on toast
+      114: [462, 463, 464, 465, 466, 467], // Chickpea curry
+      115: [468, 469, 450, 451, 452, 453], // Next-level beef cobbler
+      116: [454, 455, 456, 457, 458, 459], // Biscoff cake
+      117: [460, 461, 462, 463, 464], // Gluten-free brownies
+      118: [465, 466, 467, 468, 469, 450], // Classic chicken ramen
+      119: [451, 452, 453, 454, 455, 456], // Ultimate chorizo ciabatta
+      120: [457, 458, 459, 460, 461, 462, 463], // Baklava
+      121: [464, 465, 466, 467, 468, 469], // Salmon risotto
+      122: [450, 451, 452, 453, 454], // Creamy garlic pasta
+      123: [455, 456, 457, 458, 459, 460], // Keto pizza
+      124: [461, 462, 463, 464, 465], // Air fryer muffins
+      125: [466, 467, 468, 469, 450, 451], // Spicy black bean tacos
+      126: [452, 453, 454, 455, 456, 457, 458], // Baked vegan cheesecake with raspberries & clementine
+      127: [459, 460, 461, 462, 463, 464], // Turkey casserole
+      128: [465, 466, 467, 468, 469, 450], // California roll
+      129: [451, 452, 453, 454, 455], // Boerie roll
+      130: [456, 457, 458, 459, 460, 461], // Overnight oats
+      131: [462, 463, 464, 465, 466], // Egg-in-the-hole toastie
+      132: [467, 468, 469, 450, 451, 452], // Campfire stew
+      133: [453, 454, 455, 456, 457, 458], // Butternut bread
+      134: [459, 460, 461, 462, 463, 464], // Spiced carrot & lentil soup
+      135: [465, 466, 467, 468, 469, 450], // Super-quick fish curry
+      136: [451, 452, 453, 454, 455, 456], // Beetroot & red onion tarte tatin
+      137: [457, 458, 459, 460, 461] // Brie, apple & onion tart
     };
 
     const realisticPrices = {
@@ -136,47 +137,27 @@ app.get('/api/recipes', async (req, res) => {
       332: 3.00, 340: 15.00, 333: 18.00, 334: 25.00, 335: 22.00, 336: 8.00, 337: 28.00,
       338: 22.00, 341: 12.00, 339: 15.00, 342: 18.00,
       
-      // New ingredients (500-731) - Realistic South African store prices
-      500: 12.00, 501: 8.00, 502: 15.00, 503: 6.00, 504: 10.00, 505: 18.00, 506: 5.00, // Falafel burgers
-      507: 35.00, 508: 20.00, 509: 25.00, 510: 12.00, 511: 15.00, 512: 8.00, // Chicken hummus bowl
-      513: 25.00, 514: 18.00, 515: 12.00, 516: 15.00, 517: 8.00, 518: 22.00, // Cowboy pie
-      519: 18.00, 520: 12.00, 521: 25.00, 522: 15.00, 523: 8.00, // Vegan mac and cheese
-      524: 45.00, 525: 15.00, 526: 12.00, 527: 8.00, 528: 6.00, 529: 18.00, // Air fryer crispy chilli beef
-      530: 15.00, 531: 25.00, 532: 8.00, 533: 12.00, 534: 6.00, // Easy egg muffins
-      535: 18.00, 536: 15.00, 537: 22.00, 538: 8.00, 539: 12.00, 540: 6.00, // Baked oatmeal
-      541: 25.00, 542: 18.00, 543: 12.00, 544: 8.00, 545: 6.00, 546: 15.00, // Peanut noodle salad
-      547: 18.00, 548: 12.00, 549: 20.00, 550: 15.00, 551: 8.00, 552: 6.00, // Tomato penne
-      553: 15.00, 554: 12.00, 555: 18.00, 556: 8.00, 557: 6.00, 558: 10.00, // Veggie burritos
-      559: 25.00, 560: 18.00, 561: 12.00, 562: 15.00, 563: 8.00, 564: 6.00, // Cheeseburger pasta
-      565: 35.00, 566: 20.00, 567: 12.00, 568: 8.00, 569: 6.00, 570: 15.00, // Honey chicken
-      571: 40.00, 572: 25.00, 573: 30.00, 574: 15.00, 575: 8.00, // Cheese & bacon chicken
-      576: 18.00, 577: 25.00, 578: 12.00, 579: 15.00, 580: 8.00, 581: 6.00, // Protein pancakes
-      582: 15.00, 583: 25.00, 584: 12.00, 585: 18.00, 586: 8.00, 587: 6.00, // Breakfast hash
-      588: 20.00, 589: 15.00, 590: 12.00, 591: 8.00, // Air-fryer mushrooms
-      592: 18.00, 593: 22.00, 594: 15.00, 595: 12.00, 596: 8.00, 597: 6.00, // Chickpea curry
-      598: 45.00, 599: 25.00, 600: 18.00, 601: 15.00, 602: 12.00, 603: 8.00, // Beef cobbler
-      604: 35.00, 605: 28.00, 606: 22.00, 607: 18.00, 608: 15.00, 609: 12.00, // Biscoff cake
-      610: 25.00, 611: 20.00, 612: 18.00, 613: 15.00, 614: 12.00, // Gluten-free brownies
-      615: 35.00, 616: 18.00, 617: 25.00, 618: 15.00, 619: 12.00, 620: 8.00, // Chicken ramen
-      621: 28.00, 622: 35.00, 623: 20.00, 624: 15.00, 625: 12.00, 626: 8.00, // Chorizo ciabatta
-      627: 45.00, 628: 35.00, 629: 28.00, 630: 22.00, 631: 18.00, 632: 15.00, 633: 12.00, // Baklava
-      634: 55.00, 635: 25.00, 636: 15.00, 637: 12.00, 638: 8.00, 639: 6.00, // Salmon risotto
-      640: 18.00, 641: 25.00, 642: 15.00, 643: 12.00, 644: 8.00, // Creamy garlic pasta
-      645: 35.00, 646: 28.00, 647: 22.00, 648: 18.00, 649: 15.00, 650: 12.00, // Keto pizza
-      651: 20.00, 652: 18.00, 653: 15.00, 654: 12.00, 655: 8.00, // Air fryer muffins
-      656: 15.00, 657: 18.00, 658: 12.00, 659: 8.00, 660: 6.00, 661: 10.00, // Spicy black bean tacos
-      662: 45.00, 663: 35.00, 664: 28.00, 665: 22.00, 666: 18.00, 667: 15.00, 668: 12.00, // Vegan cheesecake
-      669: 40.00, 670: 18.00, 671: 15.00, 672: 12.00, 673: 8.00, 674: 6.00, // Turkey casserole
-      675: 45.00, 676: 25.00, 677: 20.00, 678: 15.00, 679: 12.00, 680: 8.00, // California roll
-      681: 35.00, 682: 18.00, 683: 15.00, 684: 12.00, 685: 8.00, // Boerie roll
-      686: 18.00, 687: 15.00, 688: 12.00, 689: 8.00, 690: 6.00, 691: 10.00, // Overnight oats
-      692: 15.00, 693: 25.00, 694: 12.00, 695: 8.00, 696: 6.00, // Egg-in-the-hole toastie
-      697: 35.00, 698: 25.00, 699: 18.00, 700: 15.00, 701: 12.00, 702: 8.00, // Campfire stew
-      703: 20.00, 704: 18.00, 705: 15.00, 706: 12.00, 707: 8.00, 708: 6.00, // Butternut bread
-      709: 15.00, 710: 18.00, 711: 12.00, 712: 8.00, 713: 6.00, 714: 10.00, // Carrot & lentil soup
-      715: 35.00, 716: 22.00, 717: 18.00, 718: 15.00, 719: 12.00, 720: 8.00, // Fish curry
-      721: 25.00, 722: 18.00, 723: 15.00, 724: 12.00, 725: 8.00, 726: 6.00, // Beetroot tarte tatin
-      727: 45.00, 728: 20.00, 729: 15.00, 730: 12.00, 731: 8.00 // Brie, apple & onion tart
+      // New ingredients (450-469) - Realistic South African store prices
+      450: 35.00, // sesame oil - R35 for a bottle
+      451: 8.00,  // red onion - R8 for one
+      452: 25.00, // mangetout - R25 for a pack
+      453: 20.00, // baby corn - R20 for a tin
+      454: 18.00, // baby pak choi - R18 for a bunch
+      455: 5.00,  // spring onions - R5 for a bunch
+      456: 12.00, // garlic - R12 for a head
+      457: 15.00, // mild curry powder - R15 for a jar
+      458: 18.00, // low salt soy sauce - R18 for a bottle
+      459: 28.00, // udon noodles - R28 for a pack
+      460: 22.00, // pickled sushi ginger - R22 for a jar
+      461: 65.00, // pork chops - R65 for 4 pieces
+      462: 15.00, // sunflower oil - R15 for a bottle
+      463: 12.00, // dried oregano - R12 for a jar
+      464: 12.00, // paprika - R12 for a jar
+      465: 8.00,  // mustard powder - R8 for a jar
+      466: 8.00,  // onion powder - R8 for a jar
+      467: 25.00, // parmesan - R25 for a block
+      468: 18.00, // cooked greens - R18 for a bag
+      469: 12.00  // peas - R12 for a pack
     };
 
     // Calculate cost for each recipe

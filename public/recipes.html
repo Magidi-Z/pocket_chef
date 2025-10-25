@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Browse Recipes - Pocket Chef</title>
+    <link rel="stylesheet" href="css/recipes.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-dark bg-dark mb-3">
+        <div class="container">
+            <a class="navbar-brand" href="/dashboard"><i class="fas fa-utensils me-2"></i>Pocket Chef</a>
+            <a href="/dashboard" class="btn btn-outline-light">Back to Dashboard</a>
+        </div>
+    </nav>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1><i class="fas fa-utensils"></i> Browse Recipes</h1>
+            <p>Find your perfect recipe with smart filtering</p>
+        </header>
+
+        <!-- Filter Section -->
+        <div class="filters-section">
+            <h2><i class="fas fa-filter"></i> Filter Recipes</h2>
+            
+            <div class="filters-grid">
+                <!-- Left Column -->
+                <div class="filter-column">
+                    <!-- Difficulty Filter -->
+                    <div class="filter-group">
+                        <label for="difficulty">Difficulty:</label>
+                        <select id="difficulty" class="filter-select">
+                            <option value="">Any Difficulty</option>
+                            <option value="easy">Easy</option>
+                            <option value="medium">Medium</option>
+                            <option value="hard">Hard</option>
+                        </select>
+                    </div>
+
+                    <!-- Prep Time Filter -->
+                    <div class="filter-group">
+                        <label for="maxPrepTime">Max Prep Time (minutes):</label>
+                        <select id="maxPrepTime" class="filter-select">
+                            <option value="">Any Time</option>
+                            <option value="15">15 min or less</option>
+                            <option value="30">30 min or less</option>
+                            <option value="45">45 min or less</option>
+                            <option value="60">60 min or less</option>
+                        </select>
+                    </div>
+
+                    <!-- Cook Time Filter -->
+                    <div class="filter-group">
+                        <label for="maxCookTime">Max Cook Time (minutes):</label>
+                        <select id="maxCookTime" class="filter-select">
+                            <option value="">Any Time</option>
+                            <option value="15">15 min or less</option>
+                            <option value="30">30 min or less</option>
+                            <option value="45">45 min or less</option>
+                            <option value="60">60 min or less</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Right Column -->
+                <div class="filter-column">
+                    <!-- Servings Filter -->
+                    <div class="filter-group">
+                        <label for="minServings">Minimum Servings:</label>
+                        <select id="minServings" class="filter-select">
+                            <option value="">Any</option>
+                            <option value="1">1+ servings</option>
+                            <option value="2">2+ servings</option>
+                            <option value="4">4+ servings</option>
+                            <option value="6">6+ servings</option>
+                        </select>
+                    </div>
+
+                    <!-- Allergens to Exclude -->
+                    <div class="filter-group">
+                        <label for="excludeAllergens">Exclude Allergens:</label>
+                        <select id="excludeAllergens" class="filter-select" multiple>
+                            <option value="dairy">Dairy</option>
+                            <option value="nuts">Nuts</option>
+                            <option value="gluten">Gluten</option>
+                            <option value="soy">Soy</option>
+                            <option value="eggs">Eggs</option>
+                            <option value="shellfish">Shellfish</option>
+                            <option value="sesame">Sesame</option>
+                        </select>
+                        <small class="help-text">Hold Ctrl/Cmd to select multiple</small>
+                    </div>
+
+                    <!-- Sort Options -->
+                    <div class="filter-group">
+                        <label for="sortBy">Sort By:</label>
+                        <select id="sortBy" class="filter-select">
+                            <option value="prepTime">Preparation Time</option>
+                            <option value="cookTime">Cooking Time</option>
+                            <option value="servings">Servings</option>
+                            <option value="name">Name</option>
+                            <option value="difficulty">Difficulty</option>
+                            <option value="relevance">Relevance</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Search and Action Buttons -->
+            <div class="action-buttons">
+                <div class="search-group">
+                    <input type="text" id="search" placeholder="Search recipe names..." class="search-input">
+                    <button onclick="searchRecipes()" class="btn-primary">
+                        <i class="fas fa-search"></i> Search Recipes
+                    </button>
+                </div>
+                <button onclick="clearFilters()" class="btn-secondary">
+                    <i class="fas fa-times"></i> Clear Filters
+                </button>
+            </div>
+        </div>
+
+        <!-- Loading Indicator -->
+        <div id="loading" class="loading hidden">
+            <i class="fas fa-spinner fa-spin"></i> Finding recipes...
+        </div>
+
+        <!-- Results Section -->
+        <div class="results-section">
+            <h2><i class="fas fa-list"></i> Recipe Results</h2>
+            <div id="resultsCount" class="results-count"></div>
+            <div id="recipesContainer" class="recipes-container">
+                <!-- Recipes will be displayed here -->
+            </div>
+        </div>
+
+        <!-- Error Display -->
+        <div id="errorDisplay" class="error-message hidden"></div>
+    </div>
+
+    <script src="js/recipes.js"></script>
+</body>
+</html>

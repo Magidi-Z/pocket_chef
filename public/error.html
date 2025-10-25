@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Error - Pocket Chef</title>
+    <style>
+        body { 
+            font-family: Arial, sans-serif; 
+            text-align: center; 
+            background: linear-gradient(135deg, #ff6b6b 0%, #ee5a24 100%);
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .container {
+            max-width: 500px;
+            margin: auto;
+            padding: 40px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0px 10px 30px rgba(0,0,0,0.2);
+        }
+        .error-icon {
+            font-size: 60px;
+            color: #ff4444;
+            margin-bottom: 20px;
+        }
+        h1 { 
+            color: #333; 
+            margin-bottom: 20px;
+        }
+        .error-message {
+            background: #ffe6e6;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 4px solid #ff4444;
+            margin: 20px 0;
+            font-size: 16px;
+            color: #d32f2f;
+            word-wrap: break-word;
+        }
+        p { 
+            font-size: 18px; 
+            color: #555; 
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+        button {
+            background: #ff4444;
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            transition: background 0.3s;
+            margin: 10px;
+        }
+        button:hover { 
+            background: #cc0000; 
+        }
+        .back-link {
+            margin-top: 20px;
+        }
+        .back-link a {
+            color: #667eea;
+            text-decoration: none;
+        }
+        .back-link a:hover {
+            text-decoration: underline;
+        }
+        .help-text {
+            background: #f0f8ff;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+            font-size: 14px;
+            color: #555;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="error-icon">⚠️</div>
+        <h1>Authentication Error</h1>
+        
+        <div class="error-message" id="errorMessage">
+            <!-- Error message will be inserted here by JavaScript -->
+        </div>
+        
+        <p>Something went wrong during authentication. Please try again.</p>
+        
+        <button onclick="window.location.href='/'">Back to Login</button>
+        <button onclick="window.location.href='/?action=signup'">Try Signup</button>
+        
+        <div class="help-text">
+            <h3>Password Requirements:</h3>
+            <ul style="text-align: left; margin: 10px 0;">
+                <li>At least 8 characters long</li>
+                <li>One uppercase letter (A-Z)</li>
+                <li>One lowercase letter (a-z)</li>
+                <li>One number (0-9)</li>
+                <li>One special character (!@#$%^&* etc.)</li>
+            </ul>
+            
+            <h3>Common Issues:</h3>
+            <ul style="text-align: left; margin: 10px 0;">
+                <li><strong>Missing fields:</strong> Provide both email and password</li>
+                <li><strong>Invalid credentials:</strong> Check your email and password</li>
+                <li><strong>Email not verified:</strong> Check your email for verification link</li>
+                <li><strong>Account doesn't exist:</strong> Try signing up first</li>
+                <li><strong>Weak password:</strong> Use the requirements above</li>
+                <li><strong>Invalid email:</strong> Use format like user@example.com</li>
+                <li><strong>Network issues:</strong> Check your internet connection</li>
+            </ul>
+        </div>
+        
+        <div class="back-link">
+            <p>Need help? <a href="#" onclick="alert('Contact support at support@pocketchef.com')">Contact Support</a></p>
+        </div>
+    </div>
+
+    <script>
+        // Get error message from URL parameters
+        const urlParams = new URLSearchParams(window.location.search);
+        const errorMsg = urlParams.get('msg');
+        
+        if (errorMsg) {
+            document.getElementById('errorMessage').textContent = decodeURIComponent(errorMsg);
+        } else {
+            document.getElementById('errorMessage').textContent = 'An unknown error occurred.';
+        }
+    </script>
+</body>
+</html>

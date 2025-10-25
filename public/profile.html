@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile - Pocket Chef</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .profile-card {
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            background: white;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .profile-header {
+            text-align: center;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #f0f0f0;
+            margin-bottom: 20px;
+        }
+        .profile-avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2.5rem;
+            margin: 0 auto 15px;
+        }
+        .form-group label {
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        .save-button {
+            width: 100%;
+            padding: 12px;
+            font-size: 1.1rem;
+        }
+        .info-message {
+            background-color: #e7f3ff;
+            border-left: 4px solid #2196F3;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body class="bg-light">
+    <nav class="navbar navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/dashboard"><i class="fas fa-utensils me-2"></i>Pocket Chef</a>
+            <a href="/dashboard" class="btn btn-outline-light">Back to Dashboard</a>
+        </div>
+    </nav>
+
+    <div class="container my-4">
+        <div class="row">
+            <div class="col-md-8 mx-auto">
+                <!-- Profile Header -->
+                <div class="profile-card">
+                    <div class="profile-header">
+                        <div class="profile-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <h2>My Profile</h2>
+                        <p class="text-muted">Manage your account information</p>
+                    </div>
+
+                    <!-- Info Message -->
+                    <div class="info-message">
+                        <i class="fas fa-info-circle"></i> Your email is used for authentication and cannot be changed here.
+                    </div>
+
+                    <!-- User Info Display -->
+                    <div class="mb-4">
+                        <label class="form-label"><strong>Email Address:</strong></label>
+                        <div class="form-control-plaintext bg-light p-2" id="userEmail">
+                            Loading...
+                        </div>
+                        <small class="text-muted">This is your login email and cannot be modified.</small>
+                    </div>
+
+                    <!-- Username Field -->
+                    <div class="mb-4">
+                        <label for="username" class="form-label">
+                            <i class="fas fa-user"></i> Username (Display Name)
+                        </label>
+                        <input type="text" 
+                               class="form-control" 
+                               id="username" 
+                               placeholder="Enter your display name">
+                    </div>
+
+                    <!-- Dietary Preferences -->
+                    <div class="mb-4">
+                        <label class="form-label">
+                            <i class="fas fa-leaf"></i> Dietary Preferences
+                        </label>
+                        <div class="tags-container" id="preferencesTags">
+                            <span class="badge bg-secondary me-2 mb-2" onclick="removeTag(this, 'preferences')">
+                                Click tags to remove
+                                <i class="fas fa-times ms-1"></i>
+                            </span>
+                        </div>
+                        <select class="form-select mt-2" id="preferencesSelect">
+                            <option value="">Add dietary preference...</option>
+                            <option value="vegetarian">Vegetarian</option>
+                            <option value="vegan">Vegan</option>
+                            <option value="gluten-free">Gluten-Free</option>
+                            <option value="keto">Keto</option>
+                            <option value="paleo">Paleo</option>
+                            <option value="pescatarian">Pescatarian</option>
+                            <option value="halal">Halal</option>
+                            <option value="kosher">Kosher</option>
+                        </select>
+                    </div>
+
+                    <!-- Allergies -->
+                    <div class="mb-4">
+                        <label class="form-label">
+                            <i class="fas fa-exclamation-triangle"></i> Allergies
+                        </label>
+                        <div class="tags-container" id="allergiesTags">
+                            <span class="text-muted">No allergies added</span>
+                        </div>
+                        <select class="form-select mt-2" id="allergiesSelect">
+                            <option value="">Add allergen...</option>
+                            <option value="dairy">Dairy</option>
+                            <option value="nuts">Nuts</option>
+                            <option value="gluten">Gluten</option>
+                            <option value="eggs">Eggs</option>
+                            <option value="soy">Soy</option>
+                            <option value="shellfish">Shellfish</option>
+                            <option value="sesame">Sesame</option>
+                            <option value="fish">Fish</option>
+                        </select>
+                    </div>
+
+                    <!-- Save Button -->
+                    <button class="btn btn-primary save-button" onclick="saveProfile()">
+                        <i class="fas fa-save"></i> Save Changes
+                    </button>
+
+                    <!-- Status Message -->
+                    <div id="statusMessage" class="mt-3" style="display: none;"></div>
+                </div>
+
+                <!-- Account Actions -->
+                <div class="profile-card">
+                    <h5 class="mb-3"><i class="fas fa-cog"></i> Account Actions</h5>
+                    <div class="d-grid gap-2">
+                        <button class="btn btn-outline-warning" onclick="logout()">
+                            <i class="fas fa-sign-out-alt"></i> Logout
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentUser = null;
+        let currentProfile = {
+            preferences: [],
+            allergies: []
+        };
+
+        // Load user info on page load
+        async function loadUserInfo() {
+            try {
+                // Get user from Supabase auth
+                const response = await fetch('/api/user/me');
+                if (response.ok) {
+                    const user = await response.json();
+                    currentUser = user;
+                    document.getElementById('userEmail').textContent = user.email || 'Not available';
+                    document.getElementById('username').value = user.user_metadata?.username || '';
+                    
+                    // Load preferences and allergies
+                    if (user.user_metadata) {
+                        currentProfile.preferences = user.user_metadata.preferences || [];
+                        currentProfile.allergies = user.user_metadata.allergies || [];
+                        updateTags('preferences', currentProfile.preferences);
+                        updateTags('allergies', currentProfile.allergies);
+                    }
+                } else {
+                    alert('Failed to load user info');
+                }
+            } catch (error) {
+                console.error('Error loading user:', error);
+                alert('Error loading profile');
+            }
+        }
+
+        // Update tag displays
+        function updateTags(type, tags) {
+            const container = document.getElementById(type + 'Tags');
+            container.innerHTML = '';
+            
+            if (tags.length === 0) {
+                container.innerHTML = '<span class="text-muted">None added</span>';
+                return;
+            }
+            
+            tags.forEach(tag => {
+                const badge = document.createElement('span');
+                badge.className = 'badge bg-primary me-2 mb-2';
+                badge.innerHTML = `${tag} <i class="fas fa-times ms-1" onclick="removeTag(this, '${type}')" style="cursor: pointer;"></i>`;
+                container.appendChild(badge);
+            });
+        }
+
+        // Add tag
+        document.getElementById('preferencesSelect').addEventListener('change', function() {
+            const value = this.value;
+            if (value && !currentProfile.preferences.includes(value)) {
+                currentProfile.preferences.push(value);
+                updateTags('preferences', currentProfile.preferences);
+                this.value = '';
+            }
+        });
+
+        document.getElementById('allergiesSelect').addEventListener('change', function() {
+            const value = this.value;
+            if (value && !currentProfile.allergies.includes(value)) {
+                currentProfile.allergies.push(value);
+                updateTags('allergies', currentProfile.allergies);
+                this.value = '';
+            }
+        });
+
+        // Remove tag
+        function removeTag(element, type) {
+            const tag = element.parentElement;
+            const text = tag.textContent.trim().replace('×', '').trim();
+            const array = currentProfile[type];
+            const index = array.indexOf(text);
+            if (index > -1) {
+                array.splice(index, 1);
+                updateTags(type, array);
+            }
+        }
+
+        // Save profile
+        async function saveProfile() {
+            const username = document.getElementById('username').value;
+            const statusDiv = document.getElementById('statusMessage');
+            
+            try {
+                statusDiv.innerHTML = '<div class="alert alert-info">Saving...</div>';
+                statusDiv.style.display = 'block';
+
+                const response = await fetch('/api/user/update', {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        username: username,
+                        preferences: currentProfile.preferences,
+                        allergies: currentProfile.allergies
+                    })
+                });
+
+                if (response.ok) {
+                    statusDiv.innerHTML = '<div class="alert alert-success"><i class="fas fa-check"></i> Profile saved successfully!</div>';
+                    setTimeout(() => statusDiv.style.display = 'none', 3000);
+                    
+                    // Trigger storage event to update dashboard
+                    window.localStorage.setItem('profileUpdated', Date.now().toString());
+                    window.dispatchEvent(new Event('storage'));
+                } else {
+                    const error = await response.json();
+                    throw new Error(error.message || 'Failed to save');
+                }
+            } catch (error) {
+                statusDiv.innerHTML = `<div class="alert alert-danger"><i class="fas fa-times"></i> Error: ${error.message}</div>`;
+            }
+        }
+
+        // Logout
+        function logout() {
+            if (confirm('Are you sure you want to logout?')) {
+                window.location.href = '/logout';
+            }
+        }
+
+        // Load user info when page loads
+        loadUserInfo();
+    </script>
+</body>
+</html>

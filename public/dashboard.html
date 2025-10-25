@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pocket Chef - Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+        
+        .navbar-brand {
+            font-weight: bold;
+        }
+        
+        .welcome-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 15px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .feature-card {
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+            margin-bottom: 1.5rem;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: white;
+            margin-bottom: 1rem;
+        }
+        
+        .search-section {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+        }
+        
+        .recipe-card {
+            border: none;
+            border-radius: 15px;
+            overflow: hidden;
+            transition: transform 0.3s;
+            margin-bottom: 1.5rem;
+        }
+        
+        .recipe-card:hover {
+            transform: translateY(-3px);
+        }
+        
+        .recipe-image {
+            height: 200px;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .recipe-image:hover {
+            transform: scale(1.05);
+            transition: transform 0.3s;
+        }
+        
+        .hero-section {
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        
+        @media (max-width: 768px) {
+            .hero-section {
+                height: 300px !important;
+            }
+            
+            .hero-section h2 {
+                font-size: 1.8rem !important;
+            }
+            
+            .hero-section p {
+                font-size: 1rem !important;
+            }
+        }
+        
+        .shopping-list-card {
+            background: white;
+            border-radius: 15px;
+            padding: 1.5rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <i class="fas fa-utensils me-2"></i>Pocket Chef
+            </a>
+            <div class="navbar-nav ms-auto">
+                <a class="nav-link" href="#" onclick="logout()">
+                    <i class="fas fa-sign-out-alt me-1"></i>Logout
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        <!-- Hero Section with Food Images -->
+        <div class="hero-section mb-4" style="border-radius: 15px; overflow: hidden; position: relative; height: 400px;">
+            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; height: 100%;">
+                <div style="background: url('https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=400') center/cover;"></div>
+                <div style="background: url('https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=400') center/cover;"></div>
+                <div style="background: url('https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=400') center/cover;"></div>
+            </div>
+            <div style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: linear-gradient(135deg, rgba(102, 126, 234, 0.85), rgba(118, 75, 162, 0.85)); display: flex; align-items: center; justify-content: center; flex-direction: column; color: white; text-align: center; padding: 2rem;">
+                <h2 style="font-size: 2.5rem; margin-bottom: 1rem; text-shadow: 2px 2px 4px rgba(0,0,0,0.3);">Welcome Back, {{userEmail}}!</h2>
+                <p style="font-size: 1.2rem; margin: 0;">Ready to discover your next favorite recipe? Let's get cooking!</p>
+            </div>
+        </div>
+
+        <!-- Quick Features -->
+        <div class="row mb-4">
+            <div class="col-md-3">
+                <div class="card feature-card text-center">
+                    <div class="card-body">
+                        <div class="feature-icon bg-primary mx-auto">
+                            <i class="fas fa-search"></i>
+                        </div>
+                        <h5 class="card-title">Browse Recipes</h5>
+                        <p class="card-text">View all available recipes</p>
+                        <a href="/recipes.html" class="btn btn-primary">Browse Recipes</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card feature-card text-center">
+                    <div class="card-body">
+                        <div class="feature-icon bg-success mx-auto">
+                            <i class="fas fa-shopping-cart"></i>
+                        </div>
+                        <h5 class="card-title">Shopping List</h5>
+                        <p class="card-text">Generate lists from your favorite recipes</p>
+                        <a href="/shopping-list.html" class="btn btn-success">Shopping List</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card feature-card text-center">
+                    <div class="card-body">
+                        <div class="feature-icon bg-warning mx-auto">
+                            <i class="fas fa-user-cog"></i>
+                        </div>
+                        <h5 class="card-title">My Profile</h5>
+                        <p class="card-text">Manage your preferences and dietary needs</p>
+                        <a href="/profile.html" class="btn btn-warning">My Profile</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card feature-card text-center">
+                    <div class="card-body">
+                        <div class="feature-icon bg-info mx-auto">
+                            <i class="fas fa-dollar-sign"></i>
+                        </div>
+                        <h5 class="card-title">Budget Filter</h5>
+                        <p class="card-text">Filter recipes by your budget</p>
+                        <a href="/budget.html" class="btn btn-info">Budget Filter</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Featured Recipes Section -->
+        <div class="mt-5 mb-4">
+            <h3 class="mb-4"><i class="fas fa-fire text-danger"></i> Featured Recipes</h3>
+            <div class="row" id="featuredRecipes">
+                <!-- Featured recipes will be loaded here -->
+            </div>
+        </div>
+
+        <!-- Shopping List Section -->
+        <div id="shoppingListSection" class="shopping-list-card" style="display: none;">
+            <h3 class="mb-4">
+                <i class="fas fa-shopping-cart me-2"></i>Shopping List
+            </h3>
+            <div id="shoppingListContent">
+                <p class="text-muted">Select recipes to generate your shopping list</p>
+            </div>
+            <div class="mt-3">
+                <button class="btn btn-success me-2" onclick="generateShoppingList()">
+                    <i class="fas fa-plus me-1"></i>Generate List
+                </button>
+                <button class="btn btn-outline-secondary" onclick="exportShoppingList()">
+                    <i class="fas fa-download me-1"></i>Export
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Alerts -->
+    <div id="alertContainer" class="position-fixed" style="top: 20px; right: 20px; z-index: 1050;"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        let selectedRecipes = [];
+
+        // Update welcome message with username or email
+        function updateWelcomeMessage() {
+            if (window.userData) {
+                const username = window.userData.user_metadata?.username;
+                const email = window.userData.email;
+                const displayName = username || email;
+                
+                const welcomeElement = document.querySelector('.welcome-card h2');
+                if (welcomeElement) {
+                    welcomeElement.textContent = `Welcome Back, ${displayName}!`;
+                }
+            }
+        }
+
+        // Utility function to show alerts
+        function showAlert(message, type = 'info') {
+            const alertContainer = document.getElementById('alertContainer');
+            const alertDiv = document.createElement('div');
+            alertDiv.className = `alert alert-${type} alert-dismissible fade show`;
+            alertDiv.innerHTML = `
+                ${message}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            `;
+            alertContainer.appendChild(alertDiv);
+            
+            setTimeout(() => {
+                if (alertDiv.parentNode) {
+                    alertDiv.parentNode.removeChild(alertDiv);
+                }
+            }, 5000);
+        }
+
+        // Logout function
+        function logout() {
+            window.location.href = '/logout';
+        }
+
+        // Scroll to search section
+        function scrollToSearch() {
+            document.getElementById('searchSection').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Show shopping list section
+        function showShoppingList() {
+            const section = document.getElementById('shoppingListSection');
+            section.style.display = 'block';
+            section.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Show profile (placeholder)
+        function showProfile() {
+            showAlert('Profile management coming soon!', 'info');
+        }
+
+        // Search recipes
+        async function searchRecipes() {
+            const ingredients = document.getElementById('ingredients').value;
+            const prepTime = document.getElementById('prepTime').value;
+            const diet = document.getElementById('diet').value;
+            const allergies = document.getElementById('allergies').value;
+            
+            if (!ingredients.trim()) {
+                showAlert('Please enter at least one ingredient', 'warning');
+                return;
+            }
+            
+            try {
+                const params = new URLSearchParams({
+                    ingredients: ingredients,
+                    prep_time: prepTime,
+                    diet: diet,
+                    allergies: allergies
+                });
+                
+                const response = await fetch(`/api/recipes?${params}`);
+                const data = await response.json();
+                
+                displaySearchResults(data);
+                
+            } catch (error) {
+                showAlert('Search failed. Please try again.', 'danger');
+            }
+        }
+
+        // Display search results
+        function displaySearchResults(data) {
+            const resultsContainer = document.getElementById('searchResults');
+            
+            if (!data.recipes || data.recipes.length === 0) {
+                resultsContainer.innerHTML = `
+                    <div class="col-12">
+                        <div class="alert alert-warning">
+                            <i class="fas fa-exclamation-triangle me-2"></i>
+                            No recipes found. Try different ingredients or adjust your filters!
+                        </div>
+                    </div>
+                `;
+                return;
+            }
+            
+            let html = '';
+            if (data.isFallback) {
+                html += `
+                    <div class="col-12">
+                        <div class="alert alert-info">
+                            <i class="fas fa-info-circle me-2"></i>
+                            ${data.message}
+                        </div>
+                    </div>
+                `;
+            }
+            
+            data.recipes.forEach(recipe => {
+                const isSelected = selectedRecipes.includes(recipe.id || 1);
+                html += `
+                    <div class="col-md-6 col-lg-4">
+                        <div class="card recipe-card">
+                            <div class="recipe-image">
+                                <i class="fas fa-utensils"></i>
+                            </div>
+                            <div class="card-body">
+                                <h5 class="card-title">${recipe.title || 'Sample Recipe'}</h5>
+                                <p class="card-text">${recipe.description || 'Delicious recipe description'}</p>
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <small class="text-muted">
+                                        <i class="fas fa-clock me-1"></i>
+                                        ${recipe.prep_time || '30'} min
+                                    </small>
+                                    <div>
+                                        <button class="btn btn-sm btn-outline-primary me-1" 
+                                                onclick="viewRecipe(${recipe.id || 1})">
+                                            View
+                                        </button>
+                                        <button class="btn btn-sm ${isSelected ? 'btn-success' : 'btn-outline-success'}" 
+                                                onclick="toggleRecipe(${recipe.id || 1}, this)">
+                                            <i class="fas fa-${isSelected ? 'check' : 'plus'}"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            resultsContainer.innerHTML = html;
+        }
+
+        // Toggle recipe selection for shopping list
+        function toggleRecipe(recipeId, button) {
+            const index = selectedRecipes.indexOf(recipeId);
+            
+            if (index > -1) {
+                selectedRecipes.splice(index, 1);
+                button.className = 'btn btn-sm btn-outline-success';
+                button.innerHTML = '<i class="fas fa-plus"></i>';
+            } else {
+                selectedRecipes.push(recipeId);
+                button.className = 'btn btn-sm btn-success';
+                button.innerHTML = '<i class="fas fa-check"></i>';
+            }
+            
+            updateShoppingListPreview();
+        }
+
+        // Update shopping list preview
+        function updateShoppingListPreview() {
+            const content = document.getElementById('shoppingListContent');
+            
+            if (selectedRecipes.length === 0) {
+                content.innerHTML = '<p class="text-muted">Select recipes to generate your shopping list</p>';
+            } else {
+                content.innerHTML = `
+                    <p><strong>Selected Recipes:</strong> ${selectedRecipes.length}</p>
+                    <p class="text-muted">Click "Generate List" to create your shopping list</p>
+                `;
+            }
+        }
+
+        // Generate shopping list
+        async function generateShoppingList() {
+            if (selectedRecipes.length === 0) {
+                showAlert('Please select at least one recipe', 'warning');
+                return;
+            }
+            
+            const budget = document.getElementById('budget').value;
+            
+            try {
+                const response = await fetch('/api/shopping-list', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        recipe_ids: selectedRecipes,
+                        budget: budget
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    showAlert('Shopping list generated successfully!', 'success');
+                    // Here you would display the actual shopping list
+                    document.getElementById('shoppingListContent').innerHTML = `
+                        <p><strong>Shopping List Generated!</strong></p>
+                        <p>Selected recipes: ${selectedRecipes.length}</p>
+                        <p>Budget: ${budget ? 'R' + budget : 'No budget limit'}</p>
+                        <p class="text-muted">Full shopping list functionality coming soon!</p>
+                    `;
+                } else {
+                    showAlert(data.error || 'Failed to generate shopping list', 'danger');
+                }
+                
+            } catch (error) {
+                showAlert('Failed to generate shopping list. Please try again.', 'danger');
+            }
+        }
+
+        // Export shopping list
+        function exportShoppingList() {
+            showAlert('Export functionality coming soon!', 'info');
+        }
+
+        // View recipe details (placeholder)
+        function viewRecipe(recipeId) {
+            showAlert('Recipe details page coming soon!', 'info');
+        }
+
+        // Recipe image mapping - maps recipe names to their images
+        const recipeImageMap = {
+            // Exact matches
+            'Baklava': 'pictures/Baklava(1).png',
+            'California roll': 'pictures/California-roll-a87199c.jpg',
+            'California Roll': 'pictures/California-roll-a87199c.jpg',
+            'Pizza': 'pictures/Pizza.jpg',
+            'Burrito': 'pictures/Burrito.jpg.webp',
+            'Baked Vegan Cheesecake': 'pictures/Baked-vegan-cheesecake-da116a3.jpg',
+            'Next Level Beef Cobbler': 'pictures/Next-level-beef-cobbler-bc59379.jpg',
+            'Beef Cobbler': 'pictures/Next-level-beef-cobbler-bc59379.jpg',
+            'Cheesecake': 'pictures/Baked-vegan-cheesecake-da116a3.jpg',
+            // Possible partial matches (handled by getRecipeImage function)
+            'pizza': 'pictures/Pizza.jpg',
+            'burrito': 'pictures/Burrito.jpg.webp',
+            'baklava': 'pictures/Baklava(1).png',
+            'california': 'pictures/California-roll-a87199c.jpg',
+            'cheesecake': 'pictures/Baked-vegan-cheesecake-da116a3.jpg',
+            'beef': 'pictures/Next-level-beef-cobbler-bc59379.jpg',
+            'cobbler': 'pictures/Next-level-beef-cobbler-bc59379.jpg'
+        };
+
+        // Get image for a recipe
+        function getRecipeImage(recipeName) {
+            // Try exact match first
+            if (recipeImageMap[recipeName]) {
+                return recipeImageMap[recipeName];
+            }
+            
+            // Try case-insensitive partial match
+            const lowerName = recipeName.toLowerCase();
+            for (const [key, value] of Object.entries(recipeImageMap)) {
+                const lowerKey = key.toLowerCase();
+                if (lowerName.includes(lowerKey) || lowerKey.includes(lowerName)) {
+                    return value;
+                }
+            }
+            
+            // Default to a nice gradient with icon
+            return null;
+        }
+
+        // Load featured recipes with actual images
+        async function loadFeaturedRecipes() {
+            try {
+                const response = await fetch('/api/recipes?sortBy=relevance&sortOrder=desc');
+                const recipes = await response.json();
+                
+                // Get 6 featured recipes
+                const featured = recipes.slice(0, 6);
+                const container = document.getElementById('featuredRecipes');
+                
+                container.innerHTML = featured.map(recipe => {
+                    const imageUrl = getRecipeImage(recipe.name);
+                    const imageStyle = imageUrl 
+                        ? `background: url('${imageUrl}') center/cover;`
+                        : 'background: linear-gradient(45deg, #667eea, #764ba2);';
+                    
+                    return `
+                    <div class="col-md-4 mb-4">
+                        <div class="card h-100 recipe-card">
+                            <div class="recipe-image" style="${imageStyle}">
+                                ${!imageUrl ? '<i class="fas fa-utensils"></i>' : ''}
+                            </div>
+                            <div class="card-body">
+                                <h5 class="card-title">${escapeHtml(recipe.name)}</h5>
+                                <p class="card-text text-muted">${escapeHtml((recipe.description || '').substring(0, 80))}...</p>
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <small class="text-muted">
+                                        <i class="fas fa-clock me-1"></i>${recipe.prepTime || 0}min
+                                    </small>
+                                    <span class="badge bg-success">R${(recipe.cost || 0).toFixed(2)}</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    `;
+                }).join('');
+            } catch (error) {
+                console.error('Error loading featured recipes:', error);
+            }
+        }
+
+        // Escape HTML
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        // Initialize dashboard
+        document.addEventListener('DOMContentLoaded', function() {
+            updateShoppingListPreview();
+            updateWelcomeMessage();
+            loadFeaturedRecipes();
+            
+            // Listen for storage events to update name when profile changes
+            window.addEventListener('storage', function(e) {
+                if (e.key === 'profileUpdated') {
+                    location.reload();
+                }
+            });
+        });
+    </script>
+</body>
+</html>

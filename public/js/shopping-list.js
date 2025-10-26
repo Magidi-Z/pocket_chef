@@ -277,12 +277,12 @@ class ShoppingListApp {
         }
 
         recipeGrid.innerHTML = this.filteredRecipes.map(recipe => `
-            <div class="recipe-card" data-recipe-id="${recipe.recipe_id}">
+            <div class="recipe-card" data-recipe-id="${recipe.id}">
                 <i class="fas fa-utensils"></i>
-                <h3>${this.escapeHtml(recipe.title)}</h3>
+                <h3>${this.escapeHtml(recipe.name)}</h3>
                 <p>${this.escapeHtml(recipe.description || 'Delicious recipe')}</p>
-                <div class="recipe-cost">R${recipe.estimated_cost ? recipe.estimated_cost.toFixed(2) : '0.00'}</div>
-                <button class="btn btn-secondary" onclick="app.selectRecipe(${recipe.recipe_id})">Select</button>
+                <div class="recipe-cost">R${recipe.cost ? recipe.cost.toFixed(2) : '0.00'}</div>
+                <button class="btn btn-secondary" onclick="app.selectRecipe(${recipe.id})">Select</button>
             </div>
         `).join('');
     }
